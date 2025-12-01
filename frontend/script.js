@@ -30,7 +30,15 @@ function loadProducts() {
     products.forEach(function(product) {
         const productCard = document.createElement('div');
         productCard.className = 'product-card';
-        productCard.innerHTML = '<h3>' + product.name + '</h3><p>' + product.description + '</p>';
+        
+        const productName = document.createElement('h3');
+        productName.textContent = product.name;
+        
+        const productDesc = document.createElement('p');
+        productDesc.textContent = product.description;
+        
+        productCard.appendChild(productName);
+        productCard.appendChild(productDesc);
         productList.appendChild(productCard);
     });
 }
@@ -44,6 +52,9 @@ function fetchFromAPI(endpoint) {
     const baseURL = 'http://localhost:8080/api';
     return fetch(baseURL + endpoint)
         .then(function(response) {
+            if (!response.ok) {
+                throw new Error('HTTP error! status: ' + response.status);
+            }
             return response.json();
         })
         .catch(function(error) {
